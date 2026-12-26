@@ -1,0 +1,100 @@
+/*
+ * Scrollreel design tokens
+ * Palette: dark charcoal studio, warm off-white ink, tomato-red accent.
+ * Contrast checked against WCAG AA (4.5:1 text, 3:1 UI boundaries).
+ */
+
+:root {
+  /* Tier 1 — raw studio palette */
+  --palette-charcoal-950: #111113;
+  --palette-charcoal-900: #18181b;
+  --palette-charcoal-850: #202024;
+  --palette-charcoal-800: #2a2a30;
+  --palette-charcoal-750: #323238;
+  --palette-charcoal-500: #6a6a73;
+
+  --palette-paper-50: #f2efe9;
+  --palette-paper-300: #a9a6a0;
+
+  --palette-tomato-500: #f0523e;
+  --palette-tomato-400: #ff6956;
+  --palette-tomato-600: #d93e2b;
+  --palette-tomato-soft: rgba(240, 82, 62, 0.16);
+
+  /* Tier 2 — semantic tokens */
+  --color-canvas: var(--palette-charcoal-950);
+  --color-surface: var(--palette-charcoal-900);
+  --color-surface-raised: var(--palette-charcoal-850);
+  --color-surface-hover: var(--palette-charcoal-800);
+
+  --color-border: var(--palette-charcoal-750);
+  --color-border-strong: var(--palette-charcoal-500);
+
+  --color-ink: var(--palette-paper-50);
+  --color-ink-muted: var(--palette-paper-300);
+
+  --color-accent: var(--palette-tomato-500);
+  --color-accent-hover: var(--palette-tomato-400);
+  --color-accent-pressed: var(--palette-tomato-600);
+  --color-accent-soft: var(--palette-tomato-soft);
+  --color-accent-ink: var(--palette-charcoal-950);
+
+  /* Typography */
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-frame: 1rem;
+  --radius-pill: 9999px;
+
+  /* Native browser UI theming */
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--color-border-strong) var(--color-surface);
+}
+
+/* Forced Colors Mode (Windows High Contrast) fallbacks */
+@media (forced-colors: active) {
+  :root {
+    --color-canvas: Canvas;
+    --color-surface: Canvas;
+    --color-surface-raised: Canvas;
+    --color-surface-hover: Highlight;
+    --color-border: CanvasText;
+    --color-border-strong: CanvasText;
+    --color-ink: CanvasText;
+    --color-ink-muted: GrayText;
+    --color-accent: Highlight;
+    --color-accent-hover: Highlight;
+    --color-accent-pressed: Highlight;
+    --color-accent-ink: HighlightText;
+  }
+}
+
+/* Expose tokens as Tailwind v4 theme utilities */
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-pressed: var(--color-accent-pressed);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-ink: var(--color-accent-ink);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-control: var(--radius-control);
+  --radius-panel: var(--radius-panel);
+  --radius-frame: var(--radius-frame);
+}

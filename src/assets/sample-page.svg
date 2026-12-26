@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="4200" viewBox="0 0 1440 4200">
+  <!-- Background base -->
+  <rect width="1440" height="4200" fill="#f7f4ee"/>
+
+  <!-- Top navigation -->
+  <rect width="1440" height="88" fill="#f7f4ee"/>
+  <line x1="80" y1="88" x2="1360" y2="88" stroke="#ded9ce" stroke-width="1"/>
+  <circle cx="100" cy="44" r="10" fill="#e54835"/>
+  <text x="122" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#18181b" letter-spacing="-0.5">KINO HOUSE</text>
+  <text x="960" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500" fill="#4b4a46">Work</text>
+  <text x="1050" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500" fill="#4b4a46">Practice</text>
+  <text x="1160" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500" fill="#4b4a46">Journal</text>
+  <rect x="1254" y="25" width="106" height="38" rx="19" fill="#18181b"/>
+  <text x="1307" y="50" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f7f4ee">Book</text>
+
+  <!-- Hero Section (0 - 900) -->
+  <text x="80" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#c93a28" letter-spacing="2.5">DIGITAL DESIGN &amp; MOTION</text>
+  <text x="80" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="112" font-weight="800" fill="#18181b" letter-spacing="-4">Interfaces</text>
+  <text x="80" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="112" font-weight="800" fill="#18181b" letter-spacing="-4">with real</text>
+  <text x="80" y="570" font-family="system-ui, -apple-system, sans-serif" font-size="112" font-weight="800" fill="#e54835" letter-spacing="-4">character.</text>
+
+  <text x="80" y="650" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#52514c">An independent studio crafting product websites,</text>
+  <text x="80" y="688" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#52514c">design systems, and launch films for software teams.</text>
+
+  <rect x="80" y="742" width="210" height="56" rx="28" fill="#18181b"/>
+  <text x="185" y="778" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f7f4ee">Selected work →</text>
+  <rect x="312" y="742" width="180" height="56" rx="28" fill="none" stroke="#18181b" stroke-width="2"/>
+  <text x="402" y="778" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#18181b">2026 Showreel</text>
+
+  <!-- Hero abstract poster art on right -->
+  <rect x="840" y="160" width="520" height="638" rx="28" fill="#1f232c"/>
+  <circle cx="1100" cy="430" r="190" fill="#e54835"/>
+  <circle cx="1100" cy="430" r="120" fill="#f7f4ee" opacity="0.16"/>
+  <rect x="920" y="560" width="360" height="160" rx="18" fill="#14171d"/>
+  <text x="954" y="622" font-family="ui-monospace, monospace" font-size="18" fill="#a1a1aa">REEL 04 / 2026</text>
+  <text x="954" y="672" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="#f7f4ee">Form follows pace</text>
+
+  <!-- Dark Showcase Band (920 - 1680) -->
+  <rect x="0" y="920" width="1440" height="760" fill="#141416"/>
+  <text x="80" y="1020" font-family="ui-monospace, monospace" font-size="16" fill="#ff6956" letter-spacing="2">01 / SELECTED CASE</text>
+  <text x="80" y="1088" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#f2efe9" letter-spacing="-1.5">Monolith Audio — Web Flagship</text>
+
+  <!-- Showcase cards -->
+  <rect x="80" y="1140" width="760" height="440" rx="22" fill="#23252c"/>
+  <rect x="140" y="1210" width="640" height="300" rx="14" fill="#16181d" stroke="#393c46" stroke-width="2"/>
+  <circle cx="310" cy="1360" r="96" fill="#e54835"/>
+  <circle cx="310" cy="1360" r="34" fill="#16181d"/>
+  <rect x="460" y="1280" width="240" height="22" rx="6" fill="#f2efe9"/>
+  <rect x="460" y="1322" width="190" height="14" rx="5" fill="#8b8e99"/>
+  <rect x="460" y="1352" width="220" height="14" rx="5" fill="#8b8e99"/>
+  <rect x="460" y="1398" width="140" height="44" rx="22" fill="#f2efe9"/>
+
+  <rect x="880" y="1140" width="480" height="205" rx="22" fill="#c85b46"/>
+  <text x="924" y="1220" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" fill="#f7f4ee">+184%</text>
+  <text x="924" y="1272" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#fcebe7">Direct pre-orders in week one</text>
+
+  <rect x="880" y="1375" width="480" height="205" rx="22" fill="#2b3f36"/>
+  <text x="924" y="1455" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" fill="#e8f3ec">0.9s</text>
+  <text x="924" y="1507" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#c8ded1">Largest Contentful Paint worldwide</text>
+
+  <!-- 3-Column Bento / Capabilities (1680 - 2460) -->
+  <text x="80" y="1800" font-family="ui-monospace, monospace" font-size="16" fill="#c93a28" letter-spacing="2">02 / CAPABILITIES</text>
+  <text x="80" y="1872" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#18181b" letter-spacing="-1.5">Built for clarity from day one</text>
+
+  <!-- Card 1 -->
+  <rect x="80" y="1930" width="400" height="430" rx="22" fill="#ebe6dc"/>
+  <rect x="120" y="1974" width="64" height="64" rx="16" fill="#18181b"/>
+  <rect x="140" y="1994" width="24" height="24" rx="4" fill="#f0523e"/>
+  <text x="120" y="2108" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#18181b">Brand Systems</text>
+  <text x="120" y="2162" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">Typography, colour scales,</text>
+  <text x="120" y="2194" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">grid rules, and art direction</text>
+  <text x="120" y="2226" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">that hold up on every screen.</text>
+  <line x1="120" y1="2276" x2="440" y2="2276" stroke="#d1cbc0" stroke-width="2"/>
+  <text x="120" y="2318" font-family="ui-monospace, monospace" font-size="16" fill="#4b4a46">FIGMA · TOKENS · PRINT</text>
+
+  <!-- Card 2 -->
+  <rect x="520" y="1930" width="400" height="430" rx="22" fill="#232a36"/>
+  <rect x="560" y="1974" width="64" height="64" rx="16" fill="#f7f4ee"/>
+  <circle cx="592" cy="2006" r="14" fill="#232a36"/>
+  <text x="560" y="2108" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#f7f4ee">Web Engineering</text>
+  <text x="560" y="2162" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#c7cdd8">Fast, accessible builds with</text>
+  <text x="560" y="2194" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#c7cdd8">zero bloated bundles and</text>
+  <text x="560" y="2226" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#c7cdd8">tactile motion choreography.</text>
+  <line x1="560" y1="2276" x2="880" y2="2276" stroke="#3c4657" stroke-width="2"/>
+  <text x="560" y="2318" font-family="ui-monospace, monospace" font-size="16" fill="#a8b3c4">REACT · TS · MOTION</text>
+
+  <!-- Card 3 -->
+  <rect x="960" y="1930" width="400" height="430" rx="22" fill="#ebe6dc"/>
+  <rect x="1000" y="1974" width="64" height="64" rx="16" fill="#e54835"/>
+  <polygon points="1024,1992 1024,2020 1046,2006" fill="#f7f4ee"/>
+  <text x="1000" y="2108" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#18181b">Launch Films</text>
+  <text x="1000" y="2162" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">Short product trailers and</text>
+  <text x="1000" y="2194" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">scroll reels tuned for</text>
+  <text x="1000" y="2226" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#52514c">LinkedIn and portfolios.</text>
+  <line x1="1000" y1="2276" x2="1320" y2="2276" stroke="#d1cbc0" stroke-width="2"/>
+  <text x="1000" y="2318" font-family="ui-monospace, monospace" font-size="16" fill="#4b4a46">60FPS · 16:9 · 9:16</text>
+
+  <!-- Quote Statement Band (2460 - 2940) -->
+  <rect x="0" y="2460" width="1440" height="480" fill="#e54835"/>
+  <text x="80" y="2610" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#18181b" letter-spacing="-1.5">“The sharpest redesign we have shipped</text>
+  <text x="80" y="2686" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#18181b" letter-spacing="-1.5">in five years. Every frame feels calm,</text>
+  <text x="80" y="2762" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#18181b" letter-spacing="-1.5">deliberate, and impossibly fast.”</text>
+  <text x="80" y="2848" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#18181b">NORA HALVORSEN — VP PRODUCT, MONOLITH</text>
+
+  <!-- Project Index Rows (2940 - 3600) -->
+  <rect x="0" y="2940" width="1440" height="660" fill="#f7f4ee"/>
+  <text x="80" y="3050" font-family="ui-monospace, monospace" font-size="16" fill="#c93a28" letter-spacing="2">03 / ARCHIVE 2024–2026</text>
+
+  <!-- Row 1 -->
+  <line x1="80" y1="3096" x2="1360" y2="3096" stroke="#d4cec3" stroke-width="2"/>
+  <text x="80" y="3172" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#18181b">Northstar Freight</text>
+  <text x="720" y="3168" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#52514c">Platform UI &amp; Design System</text>
+  <text x="1280" y="3168" font-family="ui-monospace, monospace" font-size="22" fill="#18181b">2026</text>
+
+  <!-- Row 2 -->
+  <line x1="80" y1="3224" x2="1360" y2="3224" stroke="#d4cec3" stroke-width="2"/>
+  <text x="80" y="3300" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#18181b">Fieldnote Maps</text>
+  <text x="720" y="3296" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#52514c">Brand Identity &amp; Web App</text>
+  <text x="1280" y="3296" font-family="ui-monospace, monospace" font-size="22" fill="#18181b">2025</text>
+
+  <!-- Row 3 -->
+  <line x1="80" y1="3352" x2="1360" y2="3352" stroke="#d4cec3" stroke-width="2"/>
+  <text x="80" y="3428" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#18181b">Takt Instruments</text>
+  <text x="720" y="3424" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#52514c">Product Launch &amp; Film</text>
+  <text x="1280" y="3424" font-family="ui-monospace, monospace" font-size="22" fill="#18181b">2025</text>
+
+  <!-- Row 4 -->
+  <line x1="80" y1="3480" x2="1360" y2="3480" stroke="#d4cec3" stroke-width="2"/>
+  <text x="80" y="3556" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" fill="#18181b">Sable Press</text>
+  <text x="720" y="3552" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#52514c">Editorial Storefront</text>
+  <text x="1280" y="3552" font-family="ui-monospace, monospace" font-size="22" fill="#18181b">2024</text>
+
+  <!-- Footer CTA (3600 - 4200) -->
+  <rect x="0" y="3600" width="1440" height="600" fill="#141416"/>
+  <text x="80" y="3730" font-family="ui-monospace, monospace" font-size="16" fill="#ff6956" letter-spacing="2">LET'S BUILD SOMETHING SHARP</text>
+  <text x="80" y="3848" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="800" fill="#f2efe9" letter-spacing="-3">hello@kinohouse.studio</text>
+
+  <line x1="80" y1="4020" x2="1360" y2="4020" stroke="#2e2e34" stroke-width="2"/>
+  <circle cx="94" cy="4090" r="9" fill="#e54835"/>
+  <text x="116" y="4098" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#f2efe9">KINO HOUSE</text>
+  <text x="1360" y="4098" text-anchor="end" font-family="ui-monospace, monospace" font-size="16" fill="#9a9891">COPENHAGEN · SAMPLE PAGE FOR SCROLLREEL</text>
+</svg>
