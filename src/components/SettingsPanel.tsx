@@ -32,7 +32,7 @@ const FRAME_OPTIONS: readonly {
   { value: 'phone', label: 'Phone' },
 ];
 
-const DURATION_PRESETS = [6, 10, 15, 20] as const;
+const DURATION_PRESETS = [6, 10, 15, 30] as const;
 
 const ASPECT_THUMB_CLASS: Record<OutputSizeId, string> = {
   '1920x1080': 'h-3.5 w-6',
@@ -50,6 +50,7 @@ export function SettingsPanel({
   const durationId = useId();
   const customColorId = useId();
   const hexInputId = useId();
+  const hidePopupsId = useId();
 
   const [hexDraft, setHexDraft] = useState(settings.backgroundColor);
 
@@ -215,6 +216,13 @@ export function SettingsPanel({
           className="h-6 w-full cursor-pointer accent-accent"
         />
 
+        <div
+          aria-hidden="true"
+          className="flex justify-between font-mono text-xs text-ink-muted tabular-nums"
+        >
+          <span>{MIN_DURATION_SEC}s</span>
+          <span>{MAX_DURATION_SEC}s</span>
+        </div>
         <div className="grid grid-cols-4 gap-1.5">
           {DURATION_PRESETS.map((presetSec) => {
             const isActive = settings.durationSec === presetSec;
@@ -307,6 +315,30 @@ export function SettingsPanel({
           />
         </div>
       </fieldset>
+
+      {/* Hide cookie banners & chat widgets during capture */}
+      <div className="space-y-1">
+        <div className="flex items-start gap-2.5">
+          <input
+            id={hidePopupsId}
+            type="checkbox"
+            checked={settings.hidePopups}
+            onChange={(event) =>
+              onChange({ hidePopups: event.target.checked })
+            }
+            className="mt-0.5 size-4 shrink-0 cursor-pointer accent-accent"
+          />
+          <label
+            htmlFor={hidePopupsId}
+            className="cursor-pointer text-sm font-medium text-ink"
+          >
+            Hide popups
+          </label>
+        </div>
+        <p className="ps-6.5 text-xs text-ink-muted">
+          Hides cookie banners and chat widgets when capturing a link.
+        </p>
+      </div>
       </fieldset>
 
       {/* Detected export format */}

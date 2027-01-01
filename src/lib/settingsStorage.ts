@@ -5,12 +5,15 @@ import {
   type OutputSizeId,
   type StudioSettings,
 } from '../types/studio';
+import {
+  MAX_DURATION_SEC,
+  MIN_DURATION_SEC,
+} from './captureDuration';
 import { normalizeHexColor } from './color';
 
-const STORAGE_KEY = 'scrollreel:studio-settings:v1';
+export { MAX_DURATION_SEC, MIN_DURATION_SEC };
 
-export const MIN_DURATION_SEC = 4;
-export const MAX_DURATION_SEC = 30;
+const STORAGE_KEY = 'scrollreel:studio-settings:v1';
 
 function isDeviceFrame(value: unknown): value is DeviceFrame {
   return value === 'desktop' || value === 'phone';
@@ -55,6 +58,10 @@ export function loadSettings(): StudioSettings {
         : DEFAULT_SETTINGS.outputSize,
       durationSec: clampDuration(record.durationSec),
       backgroundColor: normalizedColor ?? DEFAULT_SETTINGS.backgroundColor,
+      hidePopups:
+        typeof record.hidePopups === 'boolean'
+          ? record.hidePopups
+          : DEFAULT_SETTINGS.hidePopups,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -78,6 +85,7 @@ export function areSettingsDefault(settings: StudioSettings): boolean {
     settings.outputSize === DEFAULT_SETTINGS.outputSize &&
     settings.durationSec === DEFAULT_SETTINGS.durationSec &&
     settings.backgroundColor.toLowerCase() ===
-      DEFAULT_SETTINGS.backgroundColor.toLowerCase()
+      DEFAULT_SETTINGS.backgroundColor.toLowerCase() &&
+    settings.hidePopups === DEFAULT_SETTINGS.hidePopups
   );
 }

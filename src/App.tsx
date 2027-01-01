@@ -11,6 +11,7 @@ import {
   CaptureApiError,
   captureWebsiteScreenshot,
 } from './lib/captureApi';
+import { computeRecommendedDurationSec } from './lib/captureDuration';
 import { validateScreenshotFile } from './lib/screenshotFile';
 import { loadSettings, saveSettings } from './lib/settingsStorage';
 import { DEFAULT_SETTINGS, type StudioSettings } from './types/studio';
@@ -167,12 +168,8 @@ export default function App() {
       const result = await captureWebsiteScreenshot({
         url,
         device: settings.device,
+        hidePopups: settings.hidePopups,
         signal: controller.signal,
-        onSlow: () => {
-          setLoadingMessage(
-            'Waking up the server, about a minute…',
-          );
-        },
       });
 
       if (controller.signal.aborted) return;
@@ -184,9 +181,21 @@ export default function App() {
       setUrl(result.normalizedUrl);
       setImageSrc(blobUrl);
       setPageLabel(result.displayLabel);
+      if (result.width > 0 && result.height > 0) {
+        const recommendedSec = computeRecommendedDurationSec(
+          result.width,
+          result.height,
+          settings.device,
+        );
+        setSettings((prev) => ({ ...prev, durationSec: recommendedSec }));
+      }
       playback.jumpToStart();
 
-      if (result.truncated) {
+      if (result.innerScroll === 'fallback') {
+        setStatusMessage(
+          "This site scrolls inside an inner container that couldn't be expanded cleanly, so only the first screen was captured.",
+        );
+      } else if (result.truncated) {
         setStatusMessage(
           'Page exceeded 10,000px and was capped to keep playback smooth.',
         );

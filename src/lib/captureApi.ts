@@ -1,8 +1,8 @@
 import type { DeviceFrame } from '../types/studio';
 
-const DEFAULT_DEV_API_URL = 'http://localhost:3001';
-const SLOW_SERVER_DELAY_MS = 4_500;
-const CLIENT_TIMEOUT_MS = 90_000;
+const DEFAULT_DEV_API_URL = 'http://localhost:8787';
+// Server cap is 28s and busy/cooldown responses return immediately via the Durable Object.
+const CLIENT_TIMEOUT_MS = 45_000;
 
 export class CaptureApiError extends Error {
   readonly status: number;
@@ -19,6 +19,7 @@ export interface CaptureApiResult {
   width: number;
   height: number;
   truncated: boolean;
+  innerScroll: 'none' | 'expanded' | 'fallback';
   displayLabel: string;
   normalizedUrl: string;
 }
@@ -26,14 +27,22 @@ export interface CaptureApiResult {
 export interface CaptureApiOptions {
   url: string;
   device: DeviceFrame;
+  hidePopups?: boolean;
   signal?: AbortSignal;
-  onSlow?: () => void;
 }
 
 function getApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_URL?.trim();
   if (configured) return configured.replace(/\/$/, '');
-  return DEFAULT_DEV_API_URL;
+
+  if (import.meta.env.DEV) {
+    return DEFAULT_DEV_API_URL;
+  }
+
+  throw new CaptureApiError(
+    'Capture API URL is not configured. Set VITE_API_URL in your deployment environment.',
+    0,
+  );
 }
 
 /**
@@ -93,8 +102,8 @@ function combineSignals(
 export async function captureWebsiteScreenshot({
   url,
   device,
+  hidePopups = true,
   signal,
-  onSlow,
 }: CaptureApiOptions): Promise<CaptureApiResult> {
   const normalizedUrl = normalizeInputUrl(url);
   if (!normalizedUrl) {
@@ -110,10 +119,6 @@ export async function captureWebsiteScreenshot({
     timeoutController.abort();
   }, CLIENT_TIMEOUT_MS);
 
-  const slowTimerId = onSlow
-    ? window.setTimeout(() => onSlow(), SLOW_SERVER_DELAY_MS)
-    : undefined;
-
   const requestSignal = combineSignals(signal, timeoutController.signal);
 
   try {
@@ -122,7 +127,7 @@ export async function captureWebsiteScreenshot({
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ url: normalizedUrl, device }),
+      body: JSON.stringify({ url: normalizedUrl, device, hidePopups }),
       signal: requestSignal,
     });
 
@@ -134,7 +139,10 @@ export async function captureWebsiteScreenshot({
           message = data.error;
         }
       } catch {
-        // Response wasn't JSON — keep default error message.
+        const retryAfter = response.headers.get('Retry-After');
+        if (response.status === 429 && retryAfter) {
+          message = `Too many requests. Please wait ${retryAfter}s and try again.`;
+        }
       }
       throw new CaptureApiError(message, response.status);
     }
@@ -156,12 +164,16 @@ export async function captureWebsiteScreenshot({
       10,
     );
     const truncated = response.headers.get('X-Capture-Truncated') === 'true';
+    const rawInner = response.headers.get('X-Capture-Inner-Scroll');
+    const innerScroll =
+      rawInner === 'expanded' || rawInner === 'fallback' ? rawInner : 'none';
 
     return {
       blob,
       width: Number.isFinite(width) ? width : 0,
       height: Number.isFinite(height) ? height : 0,
       truncated,
+      innerScroll,
       displayLabel: extractDisplayLabel(normalizedUrl),
       normalizedUrl,
     };
@@ -172,7 +184,7 @@ export async function captureWebsiteScreenshot({
 
     if (timeoutController.signal.aborted) {
       throw new CaptureApiError(
-        'The capture server timed out. Please try again in a moment.',
+        'The website took too long to load. Please try again in a moment.',
         504,
       );
     }
@@ -187,8 +199,5 @@ export async function captureWebsiteScreenshot({
     );
   } finally {
     window.clearTimeout(timeoutId);
-    if (slowTimerId !== undefined) {
-      window.clearTimeout(slowTimerId);
-    }
   }
 }

@@ -23,6 +23,7 @@ export interface StudioSettings {
   outputSize: OutputSizeId;
   durationSec: number;
   backgroundColor: string;
+  hidePopups: boolean;
 }
 
 export const OUTPUT_PRESETS: readonly OutputPreset[] = [
@@ -69,6 +70,7 @@ export const DEFAULT_SETTINGS: StudioSettings = {
   outputSize: '1920x1080',
   durationSec: 10,
   backgroundColor: '#262932',
+  hidePopups: true,
 };
 
 export function getOutputPreset(id: OutputSizeId): OutputPreset {
